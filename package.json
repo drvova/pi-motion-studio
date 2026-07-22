@@ -1,0 +1,32 @@
+{
+  "name": "pi-motion-studio",
+  "version": "1.0.0",
+  "description": "Motion Studio MCP tools for Pi - spring animations, easing curves, and code examples",
+  "type": "module",
+  "keywords": ["pi-package", "mcp", "motion", "animation"],
+  "main": "./pi-extension/index.js",
+  "bin": {
+    "motion-studio": "./bin/launch.sh"
+  },
+  "pi": {
+    "extensions": ["./pi-extension/index.js"],
+    "skills": ["./skills"],
+    "mcp": {
+      "command": "node",
+      "args": ["./mcp/es/index.mjs"]
+    }
+  },
+  "scripts": {
+    "update": "node ./scripts/update.mjs",
+    "postinstall": "node ./scripts/update.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "fuse.js": "^7.1.0",
+    "motion-dom": "^12.16.0",
+    "motion-utils": "^12.12.1",
+    "sharp": "^0.34.2",
+    "zod": "^3.25.56"
+  },
+  "license": "MIT"
+}
